@@ -74,8 +74,9 @@ class _ApartmentDetailScreenState
     final floor = meta(metadata, ['floor', 'floorNumber']);
     final totalFloors = meta(metadata, ['totalFloors', 'floors']);
     final furnishing = meta(metadata, ['furnishing', 'furnished']);
-    final parking =
-        meta(metadata, ['carParkingCount', 'parking', 'carParking']);
+    final parking = formatCarParkingLabel(
+      meta(metadata, ['carParkingCount', 'parking', 'carParking']),
+    );
     final amenities = meta(metadata, ['amenities', 'facilities']);
 
     final listingType = formatListingType(feature.listingType);
@@ -206,7 +207,7 @@ class _ApartmentDetailScreenState
                             Expanded(
                               child: StatCard(
                                 label: 'CAR PARKING',
-                                value: labelOrDash(parking),
+                                value: parking,
                               ),
                             ),
                           ],
@@ -249,13 +250,11 @@ class _ApartmentDetailScreenState
                                   value: facing,
                                 ),
                               ],
-                              if (parking != null) ...[
-                                const SizedBox(height: 10),
-                                KeyValueRow(
-                                  label: 'Parking',
-                                  value: parking,
-                                ),
-                              ],
+                              const SizedBox(height: 10),
+                              KeyValueRow(
+                                label: 'Parking',
+                                value: parking,
+                              ),
                               if (location != null) ...[
                                 const SizedBox(height: 10),
                                 KeyValueRow(

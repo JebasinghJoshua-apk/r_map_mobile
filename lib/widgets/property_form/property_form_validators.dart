@@ -147,8 +147,7 @@ ValidationResult validateHouseForm({
   final floors = parseInt(state.floors);
   final buildingAge = parseInt(state.buildingAgeYears);
   final carParkingRaw = state.carParking.trim();
-  final carParkingCount =
-      parseCarParkingCount(carParkingRaw.isEmpty ? 'None' : carParkingRaw);
+  final carParkingCount = parseCarParkingCount(carParkingRaw);
   final price = parseDouble(state.price);
   final contactName = state.contactName.trim();
   final normalizedContact = normalizeContact(state.contactNumber);
@@ -184,10 +183,7 @@ ValidationResult validateHouseForm({
     state.errFloors = 'Floors must be a positive whole number.';
   }
 
-  if (carParkingRaw.isEmpty) {
-    hasError = true;
-    state.errCarParking = 'Car parking is required.';
-  } else if (carParkingCount < 0) {
+  if (carParkingCount < 0) {
     hasError = true;
     state.errCarParking = 'Invalid car parking value.';
   }
@@ -268,8 +264,7 @@ ValidationResult validateApartmentForm({
   final totalFloors = parseInt(state.totalFloors);
   final buildingAge = parseInt(state.buildingAgeYears);
   final carParkingRaw = state.carParking.trim();
-  final carParkingCount =
-      parseCarParkingCount(carParkingRaw.isEmpty ? 'None' : carParkingRaw);
+  final carParkingCount = parseCarParkingCount(carParkingRaw);
   final price = parseDouble(state.price);
 
   var hasError = false;
@@ -311,10 +306,7 @@ ValidationResult validateApartmentForm({
     state.errTotalFloors = 'Total floors must be a positive whole number.';
   }
 
-  if (carParkingRaw.isEmpty) {
-    hasError = true;
-    state.errCarParking = 'Car parking is required.';
-  } else if (carParkingCount < 0) {
+  if (carParkingCount < 0) {
     hasError = true;
     state.errCarParking = 'Invalid car parking value.';
   }

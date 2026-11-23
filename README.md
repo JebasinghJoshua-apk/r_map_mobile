@@ -2,6 +2,13 @@
 
 A new Flutter project.
 
+## Car parking
+
+Car parking is optional when creating or editing an independent house or
+apartment. Leaving it unchanged saves a count of `0`, shown as **Not available**
+in forms and property details. Positive counts keep their existing labels.
+The API includes `carParkingCount` in map metadata; no database migration is needed.
+
 ## App update prompts
 
 - Android retains its existing Google Play immediate/flexible update flow.

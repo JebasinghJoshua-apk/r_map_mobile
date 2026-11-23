@@ -336,10 +336,11 @@ List<Widget> buildHouseFormFields({
         Expanded(
           child: PropertyDropdown(
             label: 'Car Parking',
-            value: state.carParking.isEmpty ? 'None' : state.carParking,
+            value:
+                state.carParking.isEmpty ? 'Not available' : state.carParking,
             options: kCarParkingOptions,
             onChanged: (v) {
-              state.carParking = v ?? 'None';
+              state.carParking = v ?? 'Not available';
               state.errCarParking = null;
               onCarParkingChanged();
             },
@@ -568,10 +569,12 @@ List<Widget> buildApartmentFormFields({
         Expanded(
           child: PropertyDropdown(
             label: 'Car Parking',
-            value: state.carParking.isEmpty ? 'None' : state.carParking,
+            value:
+                state.carParking.isEmpty ? 'Not available' : state.carParking,
             options: kCarParkingOptions,
             onChanged: (v) {
-              state.carParking = (v == null || v.trim().isEmpty) ? 'None' : v;
+              state.carParking =
+                  (v == null || v.trim().isEmpty) ? 'Not available' : v;
               state.errCarParking = null;
               onCarParkingChanged();
             },

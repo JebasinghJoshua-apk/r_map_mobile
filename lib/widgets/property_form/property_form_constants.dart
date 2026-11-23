@@ -34,7 +34,7 @@ const List<String> kCommercialTypeOptions = <String>[
 
 /// Car parking dropdown options.
 const List<String> kCarParkingOptions = <String>[
-  'None',
+  'Not available',
   '1',
   '2',
   '3',
@@ -88,7 +88,7 @@ String landTypeLabelFromValue(int? value) {
 /// Returns the car parking label from a count value.
 String carParkingLabelFromCount(int? count) {
   final v = count ?? 0;
-  if (v <= 0) return 'None';
+  if (v <= 0) return 'Not available';
   if (v >= 4) return '4+';
   return v.toString();
 }
@@ -98,6 +98,7 @@ int parseCarParkingCount(String raw) {
   final v = raw.trim();
   if (v.isEmpty) return 0;
   if (v.toLowerCase() == 'none') return 0;
+  if (v.toLowerCase() == 'not available') return 0;
   if (v.toLowerCase() == 'available') return 1;
   final cleaned = v.replaceAll('+', '').trim();
   return int.tryParse(cleaned) ?? 0;

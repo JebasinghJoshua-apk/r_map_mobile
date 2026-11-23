@@ -19,6 +19,14 @@ import 'property_details_panel.dart';
 import 'share_property_sheet.dart';
 import 'toast_message.dart';
 
+String formatCarParkingLabel(String? value) {
+  final trimmed = value?.trim() ?? '';
+  if (trimmed.isEmpty || trimmed == '0' || trimmed.toLowerCase() == 'none') {
+    return 'Not available';
+  }
+  return trimmed;
+}
+
 /// Data class for hero carousel images.
 class HeroImage {
   const HeroImage({required this.url, required this.alt});

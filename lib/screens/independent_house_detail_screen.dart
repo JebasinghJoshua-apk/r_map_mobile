@@ -51,7 +51,9 @@ class _IndependentHouseDetailScreenState
     final plotArea = meta(metadata, ['plotArea', 'landArea']);
     final builtUpArea = meta(metadata, ['builtUpArea', 'constructedArea']);
     final furnishing = meta(metadata, ['furnishing', 'furnished']);
-    final parking = meta(metadata, ['parking', 'carParking']);
+    final parking = formatCarParkingLabel(
+      meta(metadata, ['carParkingCount', 'parking', 'carParking']),
+    );
     final age = meta(metadata,
         ['buildingAgeYears', 'buildingAge', 'age', 'propertyAge', 'yearBuilt']);
 
@@ -239,13 +241,11 @@ class _IndependentHouseDetailScreenState
                                   value: facing,
                                 ),
                               ],
-                              if (parking != null) ...[
-                                const SizedBox(height: 10),
-                                KeyValueRow(
-                                  label: 'Parking',
-                                  value: parking,
-                                ),
-                              ],
+                              const SizedBox(height: 10),
+                              KeyValueRow(
+                                label: 'Parking',
+                                value: parking,
+                              ),
                               if (location != null) ...[
                                 const SizedBox(height: 10),
                                 KeyValueRow(
