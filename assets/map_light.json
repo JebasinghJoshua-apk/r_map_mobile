@@ -65,6 +65,11 @@
     "stylers": [{ "color": "#94a3b8" }]
   },
   {
+    "featureType": "road",
+    "elementType": "labels",
+    "stylers": [{ "visibility": "off" }]
+  },
+  {
     "featureType": "road.highway",
     "elementType": "geometry",
     "stylers": [{ "color": "#b6c2d1" }]
