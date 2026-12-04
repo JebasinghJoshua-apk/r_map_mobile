@@ -30,6 +30,11 @@
     "stylers": [{ "color": "#eeeeee" }]
   },
   {
+    "featureType": "poi",
+    "elementType": "labels",
+    "stylers": [{ "visibility": "off" }]
+  },
+  {
     "featureType": "poi.park",
     "elementType": "geometry.fill",
     "stylers": [{ "color": "#C2F0D4" }]
